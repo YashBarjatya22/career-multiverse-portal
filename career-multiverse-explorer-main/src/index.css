@@ -1,0 +1,346 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Special+Elite&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Stranger Things Design System - The Upside Down */
+
+@layer base {
+  :root {
+    /* Core Upside Down Theme */
+    --background: 0 20% 4%;
+    --foreground: 30 20% 90%;
+
+    /* Dusty Dark Cards */
+    --card: 0 15% 7%;
+    --card-foreground: 30 20% 90%;
+    --card-glass: 0 15% 10%;
+
+    --popover: 0 15% 7%;
+    --popover-foreground: 30 20% 90%;
+
+    /* Stranger Things Red Primary */
+    --primary: 0 85% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 0 100% 55%;
+
+    /* Eerie Purple/Violet Secondary */
+    --secondary: 280 60% 40%;
+    --secondary-foreground: 30 20% 90%;
+    --secondary-glow: 280 70% 55%;
+
+    /* Muted Upside Down Colors */
+    --muted: 200 10% 12%;
+    --muted-foreground: 30 10% 55%;
+
+    /* Accent - Flickering Warm Amber */
+    --accent: 35 90% 50%;
+    --accent-foreground: 0 20% 4%;
+    --accent-glow: 35 100% 60%;
+
+    /* Status Colors */
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 30 20% 90%;
+    
+    --success: 120 40% 35%;
+    --success-foreground: 0 20% 4%;
+    
+    --warning: 45 90% 50%;
+    --warning-foreground: 0 20% 4%;
+
+    /* Borders & Inputs */
+    --border: 0 15% 18%;
+    --input: 0 15% 12%;
+    --ring: 0 85% 45%;
+
+    --radius: 0.5rem;
+
+    /* Timeline/Branch Colors - Stranger Things palette */
+    --timeline-main: 0 85% 45%;
+    --timeline-branch-1: 280 60% 40%;
+    --timeline-branch-2: 120 40% 35%;
+    --timeline-branch-3: 45 90% 50%;
+    --timeline-branch-4: 320 70% 45%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(0 85% 45%), hsl(0 70% 35%));
+    --gradient-secondary: linear-gradient(135deg, hsl(280 60% 40%), hsl(320 70% 45%));
+    --gradient-accent: linear-gradient(135deg, hsl(35 90% 50%), hsl(0 85% 45%));
+    --gradient-hero: linear-gradient(180deg, hsl(0 20% 3%) 0%, hsl(0 15% 5%) 30%, hsl(200 15% 5%) 60%, hsl(0 20% 4%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 15% 10% / 0.8), hsl(0 15% 7% / 0.6));
+    --gradient-glow: radial-gradient(ellipse at center, hsl(0 85% 45% / 0.12), transparent 70%);
+
+    /* Shadows & Glows */
+    --shadow-neon-red: 0 0 20px hsl(0 85% 45% / 0.5), 0 0 40px hsl(0 85% 45% / 0.25), 0 0 80px hsl(0 85% 45% / 0.1);
+    --shadow-neon-purple: 0 0 20px hsl(280 60% 40% / 0.4), 0 0 40px hsl(280 60% 40% / 0.2);
+    --shadow-glass: 0 8px 32px hsl(0 20% 3% / 0.6);
+    --shadow-elevated: 0 20px 60px hsl(0 20% 3% / 0.8);
+
+    /* Sidebar */
+    --sidebar-background: 0 20% 5%;
+    --sidebar-foreground: 30 20% 85%;
+    --sidebar-primary: 0 85% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 15% 10%;
+    --sidebar-accent-foreground: 30 20% 90%;
+    --sidebar-border: 0 15% 15%;
+    --sidebar-ring: 0 85% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+    background: var(--gradient-hero);
+    background-attachment: fixed;
+  }
+
+  /* Stranger Things Typography */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cinzel', serif;
+    @apply tracking-widest;
+    text-transform: uppercase;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full;
+    border: 2px solid transparent;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+}
+
+@layer components {
+  /* Glassmorphism Card */
+  .glass-card {
+    @apply relative rounded-lg border border-red-900/30;
+    background: linear-gradient(145deg, hsl(var(--card) / 0.85), hsl(var(--card) / 0.5));
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-card-glow {
+    @apply glass-card;
+    box-shadow: var(--shadow-glass), var(--shadow-neon-red);
+  }
+
+  /* Stranger Things Buttons */
+  .btn-neon {
+    @apply relative px-6 py-3 rounded-lg font-semibold text-sm uppercase tracking-[0.2em];
+    @apply bg-primary text-primary-foreground;
+    @apply transition-all duration-300 ease-out;
+    font-family: 'Cinzel', serif;
+    box-shadow: var(--shadow-neon-red);
+  }
+
+  .btn-neon:hover {
+    @apply scale-105;
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.7), 0 0 60px hsl(var(--primary) / 0.4), 0 0 100px hsl(var(--primary) / 0.15);
+    animation: flicker 0.15s ease-in-out;
+  }
+
+  .btn-neon-secondary {
+    @apply btn-neon;
+    @apply bg-secondary text-secondary-foreground;
+    box-shadow: var(--shadow-neon-purple);
+  }
+
+  .btn-neon-secondary:hover {
+    box-shadow: 0 0 30px hsl(var(--secondary) / 0.6), 0 0 60px hsl(var(--secondary) / 0.3);
+  }
+
+  .btn-ghost-neon {
+    @apply relative px-6 py-3 rounded-lg font-semibold text-sm uppercase tracking-wider;
+    @apply bg-transparent text-primary border border-primary/50;
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .btn-ghost-neon:hover {
+    @apply bg-primary/10 border-primary;
+    box-shadow: var(--shadow-neon-cyan);
+  }
+
+  /* Timeline Node */
+  .timeline-node {
+    @apply relative w-4 h-4 rounded-full bg-primary;
+    box-shadow: 0 0 15px hsl(var(--primary) / 0.8), 0 0 30px hsl(var(--primary) / 0.4);
+  }
+
+  .timeline-node::before {
+    content: '';
+    @apply absolute inset-0 rounded-full animate-ping;
+    background: hsl(var(--primary) / 0.4);
+  }
+
+  /* Progress Ring */
+  .progress-ring {
+    @apply relative;
+    filter: drop-shadow(0 0 10px hsl(var(--primary) / 0.5));
+  }
+
+  /* Stranger Things Glowing Text */
+  .text-glow {
+    text-shadow: 0 0 10px hsl(var(--primary) / 0.9), 0 0 30px hsl(var(--primary) / 0.5), 0 0 60px hsl(var(--primary) / 0.3), 0 0 100px hsl(var(--primary) / 0.15);
+  }
+
+  .text-glow-secondary {
+    text-shadow: 0 0 10px hsl(var(--secondary) / 0.9), 0 0 30px hsl(var(--secondary) / 0.5), 0 0 60px hsl(var(--secondary) / 0.3);
+  }
+
+  /* Animated Border */
+  .animated-border {
+    @apply relative;
+  }
+
+  .animated-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-lg;
+    padding: 2px;
+    background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--secondary)), hsl(var(--accent)), hsl(var(--primary)));
+    background-size: 300% 100%;
+    animation: gradient-shift 4s linear infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  /* Upside Down Particle Field */
+  .star-field {
+    @apply fixed inset-0 pointer-events-none overflow-hidden;
+    background: 
+      radial-gradient(1px 1px at 20% 30%, hsl(0 85% 45% / 0.4) 0.5px, transparent 0),
+      radial-gradient(1px 1px at 40% 70%, hsl(30 20% 60% / 0.3) 0.5px, transparent 0),
+      radial-gradient(1px 1px at 80% 10%, hsl(0 85% 45% / 0.3) 0.5px, transparent 0),
+      radial-gradient(2px 2px at 60% 50%, hsl(0 85% 45% / 0.6) 0.5px, transparent 0),
+      radial-gradient(1.5px 1.5px at 10% 80%, hsl(280 60% 40% / 0.4) 0.5px, transparent 0);
+    background-size: 250px 250px;
+    animation: upside-down-drift 12s ease-in-out infinite;
+  }
+
+  /* Portal Effect - The Gate */
+  .portal-ring {
+    @apply absolute rounded-full;
+    border: 2px solid hsl(0 85% 45% / 0.5);
+    box-shadow: 
+      0 0 20px hsl(0 85% 45% / 0.4),
+      0 0 60px hsl(0 85% 45% / 0.15),
+      inset 0 0 20px hsl(280 60% 40% / 0.2);
+    animation: gate-pulse 3s ease-in-out infinite;
+  }
+
+  /* Branch Colors */
+  .branch-main { @apply text-primary; box-shadow: var(--shadow-neon-cyan); }
+  .branch-alt-1 { color: hsl(var(--secondary)); box-shadow: var(--shadow-neon-purple); }
+  .branch-alt-2 { color: hsl(var(--success)); }
+  .branch-alt-3 { color: hsl(var(--warning)); }
+}
+
+@layer utilities {
+  /* Animations */
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes upside-down-drift {
+    0%, 100% { opacity: 0.8; transform: translateY(0); }
+    25% { opacity: 0.5; }
+    50% { opacity: 0.9; transform: translateY(-3px); }
+    75% { opacity: 0.4; }
+  }
+
+  @keyframes gate-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    30% { transform: scale(1.05); opacity: 0.4; }
+    50% { transform: scale(1.1); opacity: 0.9; }
+    70% { transform: scale(1.03); opacity: 0.3; }
+  }
+
+  @keyframes flicker {
+    0% { opacity: 1; }
+    10% { opacity: 0.4; }
+    20% { opacity: 1; }
+    40% { opacity: 0.7; }
+    50% { opacity: 1; }
+    60% { opacity: 0.3; }
+    70% { opacity: 1; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes light-flicker {
+    0%, 100% { opacity: 1; text-shadow: 0 0 10px currentColor, 0 0 30px currentColor; }
+    5% { opacity: 0.3; text-shadow: none; }
+    10% { opacity: 1; text-shadow: 0 0 10px currentColor, 0 0 30px currentColor; }
+    15% { opacity: 0.5; text-shadow: 0 0 5px currentColor; }
+    20% { opacity: 1; text-shadow: 0 0 10px currentColor, 0 0 30px currentColor; }
+    55% { opacity: 1; text-shadow: 0 0 10px currentColor, 0 0 30px currentColor; }
+    57% { opacity: 0.4; text-shadow: none; }
+    60% { opacity: 1; text-shadow: 0 0 10px currentColor, 0 0 30px currentColor; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes rotate-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-glow-pulse {
+    animation: glow-pulse 2s ease-in-out infinite;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.6s ease-out forwards;
+  }
+
+  .animate-rotate-slow {
+    animation: rotate-slow 20s linear infinite;
+  }
+
+  /* Delay utilities */
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-600 { animation-delay: 600ms; }
+  .animation-delay-800 { animation-delay: 800ms; }
+  .animation-delay-1000 { animation-delay: 1000ms; }
+}
